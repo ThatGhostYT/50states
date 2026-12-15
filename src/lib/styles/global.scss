@@ -13,20 +13,29 @@
 }
 
 :root {
-	--theme: #f2f0ef;
+	--theme: #f6f4ef;
 	--main-light: #f4e5ca;
 	--main-dark: #262626;
 	--text-light: #f0f0f0;
 	--text-dark: #333;
+	/* 50 States Travel brand colors */
+	--teal: #14424d;
+	--orange: #e06a1b;
+	--cream: #f7e3be;
+}
+
+html {
+	/* Keep anchored sections clear of the fixed header */
+	scroll-padding-top: 6.5rem;
 }
 
 body {
 	margin: 0;
-
 	background: var(--theme);
 	color: var(--text-dark);
-
 	font-family: 'Montserrat', sans-serif;
+	line-height: 1.6;
+	overflow-x: hidden;
 }
 
 header,
@@ -36,8 +45,12 @@ footer {
 
 main {
 	text-align: center;
-	height: calc(100vh - 6rem);
 	margin: 6rem auto 0;
+}
+
+img,
+video {
+	max-width: 100%;
 }
 
 a {
@@ -50,6 +63,27 @@ a {
 	}
 }
 
+input,
+textarea,
+button {
+	font-family: inherit;
+}
+
 textarea {
 	font-family: 'Montserrat', sans-serif;
+}
+
+:focus-visible {
+	outline: 3px solid var(--orange);
+	outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+	html {
+		scroll-padding-top: 5rem;
+	}
+
+	main {
+		margin-top: 4.5rem;
+	}
 }

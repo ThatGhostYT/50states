@@ -42,7 +42,7 @@
 				src: route66,
 				alt: 'Route 66'
 			},
-			title: 'Route 66 Roadtrip'
+			title: 'Route 66 Road Trip'
 		},
 		{
 			img: {
@@ -77,7 +77,7 @@
 		{
 			title: 'Direct Contact',
 			children:
-				'We work with you close, before, during, and after your trip to ensure satisfaction.'
+				'We work with you closely, before, during, and after your trip to ensure satisfaction.'
 		}
 	];
 
@@ -99,23 +99,24 @@
 </script>
 
 <section id="header">
-	<video autoplay muted loop>
+	<video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
 		<source src={videoHeader} type="video/mp4" />
 	</video>
 	<div class="overlay">
 		<h1>Your next adventure is waiting.</h1>
 		<p>Let us help make your dream trip a reality.</p>
+		<a class="cta" href="#contact">Free consultation</a>
 	</div>
 </section>
 
 <section id="about">
 	<div class="content-container">
-		<h1>About Us</h1>
+		<h2>About Us</h2>
 		<p>
 			50 States Travel began as one family's pursuit to visit every U.S. state and now that we've
-			completed our journey, we are ready to start yours. Our expert knowledge and complete
+			completed our journey, we're ready to start yours. Our expert knowledge and complete
 			itineraries will guide you through this very diverse country. From cruising to Alaska,
-			roadtripping through national parks, or relaxing on the sandy beaches of Florida, we've done
+			road-tripping through national parks, or relaxing on the sandy beaches of Florida, we've done
 			it all and you can too.
 		</p>
 	</div>
@@ -124,8 +125,8 @@
 
 <section id="inspirations" class="dark">
 	<div class="content-container">
-		<h1>Inspirations</h1>
-		<p>Having troubles deciding where to go next? Here are some ideas!</p>
+		<h2>Inspirations</h2>
+		<p>Having trouble deciding where to go next? Here are some ideas!</p>
 		<ul class="card-container">
 			{#each inspirations as { img, title, children = "" }}
 				<li>
@@ -149,7 +150,7 @@
 
 <section id="why">
 	<div class="content-container">
-		<h1>Why Choose Us?</h1>
+		<h2>Why Choose Us?</h2>
 		<p>Choosing the right travel partner makes all the difference!</p>
 		<ul class="grid-container">
 			{#each reasons as { img, title, children }}
@@ -163,35 +164,43 @@
 
 <section id="contact" class="dark">
 	<div class="content-container">
-		<h1>Contact Us!</h1>
+		<h2>Contact Us!</h2>
 		{#if form?.success}
 			<p>Thank you for reaching out! We'll get back to you as soon as possible.</p>
 		{:else}
 			<p>
 				{form?.message ??
-					'Ready to start planning out your next trip? Contact us for a free consultation!'}
+					'Ready to start planning your next trip? Contact us for a free consultation!'}
 			</p>
 		{/if}
+		<p class="direct-email">
+			Prefer to reach us directly?
+			<a href="tel:+18593985183">Call 859-398-5183</a>
+			<a href="mailto:meela.mingua@50statestravel.com">meela.mingua@50statestravel.com</a>
+		</p>
 		<form method="POST" use:enhance>
+			<p class="required-note"><span aria-hidden="true">*</span> Required</p>
 			<label>
-				Email
-				<input type="email" name="email" placeholder="Email" />
+				<span>Email <span class="req" aria-hidden="true">*</span></span>
+				<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+			</label>
+			<div class="name-row">
+				<label>
+					<span>First Name <span class="req" aria-hidden="true">*</span></span>
+					<input type="text" name="firstName" placeholder="First Name" autocomplete="given-name" required />
+				</label>
+				<label>
+					<span>Last Name <span class="req" aria-hidden="true">*</span></span>
+					<input type="text" name="lastName" placeholder="Last Name" autocomplete="family-name" required />
+				</label>
+			</div>
+			<label>
+				<span>Subject</span>
+				<input type="text" name="subject" placeholder="Subject" bind:value={subject} />
 			</label>
 			<label>
-				First Name
-				<input type="text" name="firstName" placeholder="First Name" />
-			</label>
-			<label>
-				Last Name
-				<input type="text" name="lastName" placeholder="Last Name" />
-			</label>
-			<label>
-				Subject
-				<input type="text" name="subject" placeholder="Subject" value={subject} />
-			</label>
-			<label>
-				Message
-				<textarea name="message" placeholder="My trip idea">{message}</textarea>
+				<span>Message <span class="req" aria-hidden="true">*</span></span>
+				<textarea name="message" placeholder="My trip idea" bind:value={message} required></textarea>
 			</label>
 			<div class="button-container">
 				<button type="submit">Send</button>
@@ -209,11 +218,18 @@
 		align-items: center;
 
 		.content-container {
-			margin: 2rem;
+			margin: 0 auto;
+			width: 100%;
+			max-width: 1100px;
+		}
+
+		h2 {
+			font-size: clamp(1.9rem, 5vw, 2.6rem);
+			margin: 0 0 1rem;
 		}
 
 		&:not(#header) {
-			padding: 6rem 2rem;
+			padding: 5rem 2rem;
 
 			&:nth-child(odd) {
 				background: #504128;
@@ -222,47 +238,88 @@
 		}
 
 		&#header {
+			min-height: min(88svh, 56rem);
+			overflow: hidden;
+			background: var(--teal);
+
 			video {
+				position: absolute;
+				inset: 0;
 				width: 100%;
+				height: 100%;
+				object-fit: cover;
 			}
 
 			.overlay {
-				aspect-ratio: 16/9;
+				position: relative;
+				z-index: 1;
+				width: 100%;
+				padding: 4rem 1.5rem;
 				display: flex;
 				justify-content: center;
 				align-items: center;
 				flex-direction: column;
-				position: absolute;
-				top: 0;
-				right: 0;
-				width: 100%;
+				text-align: center;
+				background: linear-gradient(rgba(10, 35, 42, 0.45), rgba(10, 35, 42, 0.72));
 
-				background-color: rgba(0, 0, 0, 0.5);
+				h1 {
+					color: #fff;
+					font-size: clamp(2.1rem, 7vw, 4rem);
+					line-height: 1.12;
+					margin: 0 0 0.75rem;
+					max-width: 18ch;
+					text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+				}
 
-				h1,
 				p {
-					color: var(--text-light);
+					color: var(--cream);
+					font-size: clamp(1.05rem, 3.5vw, 1.4rem);
+					margin: 0 0 1.75rem;
+				}
+
+				.cta {
+					display: inline-flex;
+					align-items: center;
+					justify-content: center;
+					min-height: 56px;
+					padding: 0.9rem 2.2rem;
+					border-radius: 999px;
+					background: var(--orange);
+					color: #fff;
+					font-weight: 800;
+					font-size: 1.1rem;
+					box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+
+					&:hover {
+						text-decoration: none;
+						filter: brightness(1.07);
+					}
 				}
 			}
 		}
 
 		&#about {
-			display: flex;
-			align-items: center;
+			gap: 2.5rem;
 
-			h1,
+			h2,
 			p {
 				text-align: left;
+			}
+
+			p {
+				max-width: 62ch;
+				font-size: 1.05rem;
 			}
 		}
 
 		&#inspirations {
 			ul.card-container {
 				padding: 0;
-				margin: 0;
+				margin: 2rem 0 0;
 				list-style-type: none;
 				display: flex;
-				justify-content: space-evenly;
+				flex-wrap: wrap;
+				justify-content: center;
 				gap: 2rem;
 			}
 		}
@@ -270,57 +327,150 @@
 		&#why {
 			ul.grid-container {
 				padding: 0;
-				margin: 0;
+				margin: 2rem 0 0;
 				list-style-type: none;
 				display: grid;
-				grid-template-rows: 1fr 1fr;
-				grid-template-columns: 1fr 1fr;
-				place-items: center;
-				gap: 2rem;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				place-items: stretch;
+				gap: 1.5rem;
 			}
 		}
 
 		&#contact {
+			.direct-email {
+				margin: 1rem 0 0;
+
+				a {
+					display: inline-flex;
+					align-items: center;
+					min-height: 44px;
+					padding: 0.4rem 0.8rem;
+					font-weight: 800;
+					color: var(--cream);
+					text-decoration: underline;
+					word-break: break-all;
+				}
+			}
+
 			form {
 				display: flex;
 				flex-direction: column;
-				gap: 2rem;
+				gap: 1.25rem;
+				width: 100%;
+				max-width: 640px;
+				margin: 2rem auto 0;
+				text-align: left;
+
+				.required-note {
+					margin: 0;
+					font-size: 0.9rem;
+				}
+
+				.req {
+					color: #ffb37a;
+					font-weight: 800;
+				}
+
+				.name-row {
+					display: grid;
+					grid-template-columns: 1fr 1fr;
+					gap: 1rem;
+				}
 
 				label {
 					display: flex;
 					flex-direction: column;
-					align-items: center;
+					gap: 0.45rem;
 					font-weight: bold;
 
-					input {
-						margin-top: 0.5rem;
-						padding: 0.5rem;
-						border: none;
-						border-radius: 5px;
-						width: 300px;
+					input,
+					textarea {
+						width: 100%;
+						padding: 0.85rem 1rem;
+						border: 2px solid transparent;
+						border-radius: 10px;
+						font-size: 16px; /* prevents iPhone auto-zoom on focus */
+						color: var(--text-dark);
+						background: #fff;
 					}
 
 					textarea {
-						margin-top: 0.5rem;
-						padding: 0.5rem;
-						border: none;
-						border-radius: 5px;
-						width: 500px;
-						height: 150px;
-						resize: none;
+						min-height: 150px;
+						resize: vertical;
 					}
 				}
 
 				button {
-					width: fit-content;
-					padding: 0.5rem 1rem;
+					width: 100%;
+					min-height: 56px;
+					padding: 0.9rem 2rem;
 					border: none;
-					border-radius: 5px;
-					background-color: var(--main-light);
-					color: var(--text-dark);
-					font-weight: bold;
+					border-radius: 999px;
+					background-color: var(--orange);
+					color: #fff;
+					font-weight: 800;
+					font-size: 1.1rem;
 					cursor: pointer;
+
+					&:hover {
+						filter: brightness(1.07);
+					}
 				}
+			}
+		}
+	}
+
+	@media (max-width: 820px) {
+		section {
+			&:not(#header) {
+				padding: 3rem 1.25rem;
+			}
+
+			&#header {
+				min-height: 72svh;
+
+				.overlay {
+					padding: 3rem 1.25rem;
+
+					.cta {
+						width: 100%;
+						max-width: 22rem;
+					}
+				}
+			}
+
+			&#about {
+				flex-direction: column;
+				gap: 1.5rem;
+
+				h2,
+				p {
+					text-align: center;
+				}
+
+				p {
+					margin-inline: auto;
+				}
+			}
+
+			&#inspirations ul.card-container {
+				flex-direction: column;
+				align-items: center;
+				gap: 1.5rem;
+
+				li {
+					width: 100%;
+					display: flex;
+					justify-content: center;
+				}
+			}
+
+			&#why ul.grid-container {
+				grid-template-columns: 1fr;
+			}
+
+			&#contact form .name-row {
+				grid-template-columns: 1fr;
 			}
 		}
 	}

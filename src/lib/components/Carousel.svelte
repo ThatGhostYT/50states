@@ -29,7 +29,7 @@
 </script>
 
 <div class="carousel">
-	<img {src} alt={alt ?? `Image #${index + 1}`} />
+	<img {src} alt={alt ?? `Image #${index + 1}`} loading="lazy" decoding="async" />
 	<div class="buttons-container">
 		<button class="button" aria-label="Previous" onclick={previous}>
 			<i class="fa-solid fa-arrow-left"></i>
@@ -57,57 +57,62 @@
 
 <style lang="scss">
 	.carousel {
-		aspect-ratio: 1/1;
-		height: 20rem;
+		width: min(22rem, 100%);
+		flex-shrink: 0;
 
 		img {
 			aspect-ratio: 1/1;
-			height: 100%;
-			display: flex;
-			justify-self: center;
+			width: 100%;
+			height: auto;
+			display: block;
 			object-fit: cover;
+			border-radius: 20px;
 		}
 
 		.buttons-container {
 			width: 100%;
-			height: 20%;
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
+			padding: 0.75rem 0.25rem 0;
 
 			button {
-				aspect-ratio: 1/1;
 				border-radius: 100%;
-				background-color: #a0a0a0;
+				background-color: #d8d2c4;
 				border: none;
 				cursor: pointer;
 
 				&:hover {
-					background-color: var(--main-dark);
+					background-color: var(--teal);
 				}
 			}
 
 			.button {
-				width: 2rem;
-				color: var(--text-dark);
+				width: 48px;
+				height: 48px;
+				min-width: 48px;
+				font-size: 1.1rem;
+				color: var(--teal);
 
 				&:hover {
-					color: var(--text-light);
+					color: #fff;
 				}
 			}
 
 			.dots {
 				display: flex;
 				align-items: center;
-				justify-content: space-evenly;
-				width: 70%;
+				justify-content: center;
+				gap: 0.5rem;
 
 				.dot {
-					width: 0.5rem;
+					width: 14px;
+					height: 14px;
+					padding: 0;
 
 					&.selected {
-						width: 1rem;
-						background-color: var(--main-dark);
+						background-color: var(--orange);
+						transform: scale(1.25);
 					}
 				}
 			}

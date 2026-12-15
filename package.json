@@ -45,6 +45,7 @@
 		]
 	},
 	"dependencies": {
-		"@getbrevo/brevo": "^3.0.1"
+		"@getbrevo/brevo": "^3.0.1",
+		"node": "^24.24.0"
 	}
 }
