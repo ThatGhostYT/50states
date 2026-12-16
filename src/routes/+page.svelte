@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import type { SubmitFunction } from '@sveltejs/kit';
 	import type { PageProps } from './$types';
 
 	import type { Image, CardComponentDeclaration } from '$lib/types';
@@ -96,6 +97,20 @@
 
 	let subject = $state('');
 	let message = $state('');
+	let sending = $state(false);
+
+	// Keep the client's typing if sending fails; clear it only on success.
+	const contactEnhance: SubmitFunction = () => {
+		sending = true;
+		return async ({ result, update }) => {
+			await update({ reset: result.type === 'success' });
+			if (result.type === 'success') {
+				subject = '';
+				message = '';
+			}
+			sending = false;
+		};
+	};
 </script>
 
 <section id="header">
@@ -166,32 +181,40 @@
 	<div class="content-container">
 		<h2>Contact Us!</h2>
 		{#if form?.success}
-			<p>Thank you for reaching out! We'll get back to you as soon as possible.</p>
-		{:else}
-			<p>
-				{form?.message ??
-					'Ready to start planning your next trip? Contact us for a free consultation!'}
-			</p>
+			<div class="form-banner success" role="status">
+				<strong>Thanks{form.firstName ? `, ${form.firstName}` : ''} — your message is on its way.</strong>
+				<span>Meela will reply within one business day. A confirmation email is headed to your inbox too.</span>
+			</div>
+		{:else if form?.message}
+			<div class="form-banner error" role="alert">
+				<strong>That didn't go through.</strong>
+				<span>{form.message}</span>
+				<span>
+					<a href="mailto:meela.mingua@50statestravel.com">Email meela.mingua@50statestravel.com</a>
+					or <a href="tel:+18593985183">call 859-398-5183</a>
+				</span>
+			</div>
 		{/if}
+		<p>Ready to start planning your next trip? Contact us for a free consultation!</p>
 		<p class="direct-email">
 			Prefer to reach us directly?
 			<a href="tel:+18593985183">Call 859-398-5183</a>
 			<a href="mailto:meela.mingua@50statestravel.com">meela.mingua@50statestravel.com</a>
 		</p>
-		<form method="POST" use:enhance>
+		<form method="POST" use:enhance={contactEnhance}>
 			<p class="required-note"><span aria-hidden="true">*</span> Required</p>
 			<label>
 				<span>Email <span class="req" aria-hidden="true">*</span></span>
-				<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+				<input type="email" name="email" placeholder="you@example.com" autocomplete="email" value={form?.values?.email ?? ''} required />
 			</label>
 			<div class="name-row">
 				<label>
 					<span>First Name <span class="req" aria-hidden="true">*</span></span>
-					<input type="text" name="firstName" placeholder="First Name" autocomplete="given-name" required />
+					<input type="text" name="firstName" placeholder="First Name" autocomplete="given-name" value={form?.values?.firstName ?? ''} required />
 				</label>
 				<label>
 					<span>Last Name <span class="req" aria-hidden="true">*</span></span>
-					<input type="text" name="lastName" placeholder="Last Name" autocomplete="family-name" required />
+					<input type="text" name="lastName" placeholder="Last Name" autocomplete="family-name" value={form?.values?.lastName ?? ''} required />
 				</label>
 			</div>
 			<label>
@@ -203,7 +226,7 @@
 				<textarea name="message" placeholder="My trip idea" bind:value={message} required></textarea>
 			</label>
 			<div class="button-container">
-				<button type="submit">Send</button>
+				<button type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send'}</button>
 			</div>
 		</form>
 	</div>
@@ -337,6 +360,35 @@
 		}
 
 		&#contact {
+			.form-banner {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35rem;
+				max-width: 640px;
+				margin: 1.5rem auto 0;
+				padding: 1rem 1.25rem;
+				border-radius: 12px;
+				font-size: 1.05rem;
+				line-height: 1.5;
+
+				&.success {
+					background: var(--cream);
+					color: var(--teal, #14424d);
+					border: 3px solid var(--orange);
+				}
+
+				&.error {
+					background: #fff;
+					color: #7a1f1f;
+					border: 3px solid #c0392b;
+
+					a {
+						color: #7a1f1f;
+						font-weight: 800;
+					}
+				}
+			}
+
 			.direct-email {
 				margin: 1rem 0 0;
 
@@ -414,6 +466,11 @@
 
 					&:hover {
 						filter: brightness(1.07);
+					}
+
+					&:disabled {
+						opacity: 0.65;
+						cursor: wait;
 					}
 				}
 			}

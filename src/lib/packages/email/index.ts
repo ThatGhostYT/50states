@@ -12,6 +12,10 @@ export interface SendEmailAPIOptions {
 		name: string;
 		email: string;
 	}[];
+	replyTo?: {
+		name: string;
+		email: string;
+	};
 	params?: Record<string, string>;
 	htmlContent?: string;
 	textContent?: string;
