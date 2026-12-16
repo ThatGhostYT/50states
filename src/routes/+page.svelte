@@ -182,8 +182,13 @@
 		<h2>Contact Us!</h2>
 		{#if form?.success}
 			<div class="form-banner success" role="status">
-				<strong>Thanks{form.firstName ? `, ${form.firstName}` : ''} — your message is on its way.</strong>
-				<span>Meela will reply within one business day. A confirmation email is headed to your inbox too.</span>
+				<strong
+					>Thanks{form.firstName ? `, ${form.firstName}` : ''} — your message is on its way.</strong
+				>
+				<span
+					>Meela will reply within one business day. A confirmation email is headed to your inbox
+					too.</span
+				>
 			</div>
 		{:else if form?.message}
 			<div class="form-banner error" role="alert">
@@ -205,16 +210,37 @@
 			<p class="required-note"><span aria-hidden="true">*</span> Required</p>
 			<label>
 				<span>Email <span class="req" aria-hidden="true">*</span></span>
-				<input type="email" name="email" placeholder="you@example.com" autocomplete="email" value={form?.values?.email ?? ''} required />
+				<input
+					type="email"
+					name="email"
+					placeholder="you@example.com"
+					autocomplete="email"
+					value={form?.values?.email ?? ''}
+					required
+				/>
 			</label>
 			<div class="name-row">
 				<label>
 					<span>First Name <span class="req" aria-hidden="true">*</span></span>
-					<input type="text" name="firstName" placeholder="First Name" autocomplete="given-name" value={form?.values?.firstName ?? ''} required />
+					<input
+						type="text"
+						name="firstName"
+						placeholder="First Name"
+						autocomplete="given-name"
+						value={form?.values?.firstName ?? ''}
+						required
+					/>
 				</label>
 				<label>
 					<span>Last Name <span class="req" aria-hidden="true">*</span></span>
-					<input type="text" name="lastName" placeholder="Last Name" autocomplete="family-name" value={form?.values?.lastName ?? ''} required />
+					<input
+						type="text"
+						name="lastName"
+						placeholder="Last Name"
+						autocomplete="family-name"
+						value={form?.values?.lastName ?? ''}
+						required
+					/>
 				</label>
 			</div>
 			<label>
@@ -223,7 +249,8 @@
 			</label>
 			<label>
 				<span>Message <span class="req" aria-hidden="true">*</span></span>
-				<textarea name="message" placeholder="My trip idea" bind:value={message} required></textarea>
+				<textarea name="message" placeholder="My trip idea" bind:value={message} required
+				></textarea>
 			</label>
 			<div class="button-container">
 				<button type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send'}</button>
